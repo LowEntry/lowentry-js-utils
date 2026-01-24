@@ -52,7 +52,7 @@ export function STRING(value: unknown): string
 							return result;
 						}
 					}
-					catch(error)
+					catch
 					{
 						// Ignore error
 					}
@@ -63,7 +63,7 @@ export function STRING(value: unknown): string
 		}
 		return String(value);
 	}
-	catch(error)
+	catch
 	{
 		return '';
 	}

@@ -1,9 +1,0 @@
-dist/
-node_modules/
-coverage/
-src-old/
-*.tgz
-.cache/
-.idea/
-.vs/
-.vscode/

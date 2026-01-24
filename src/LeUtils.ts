@@ -1460,13 +1460,11 @@ export function compare(a: unknown, b: unknown): number
 	const compareResult = (valueA: unknown, valueB: unknown): number =>
 	{
 		// Use JavaScript's native comparison (handles type coercion automatically)
-		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 		// @ts-ignore - Intentional: compare() is designed to work with any types using native JS comparison
 		if(valueA < valueB)
 		{
 			return -1;
 		}
-		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 		// @ts-ignore - Intentional: compare() is designed to work with any types using native JS comparison
 		if(valueA > valueB)
 		{
@@ -2024,7 +2022,7 @@ export const uniqueId: () => string = (() =>
 			now = timeOrigin || timingNavStart || 0;
 			now = now + nowFunc();
 		}
-		catch(e)
+		catch
 		{
 			// Ignore error
 		}
@@ -2040,7 +2038,7 @@ export const uniqueId: () => string = (() =>
 				uuid = base64ToBytes(hexToBase64(crypto.randomUUID()));
 			}
 		}
-		catch(e)
+		catch
 		{
 			// Ignore error
 		}
@@ -2071,7 +2069,6 @@ export const uniqueId: () => string = (() =>
 
 	return (): string =>
 	{
-		// eslint-disable-next-line no-constant-condition
 		while(true)
 		{
 			const result = generateUniqueId();
@@ -2133,7 +2130,7 @@ export const timestamp: (now?: number | null) => string = (() =>
 				performanceNow = timeOriginVal || timingNavStart || 0;
 				performanceNow = performanceNow + nowFuncVal;
 			}
-			catch(e)
+			catch
 			{
 				// Ignore error
 			}
@@ -3360,7 +3357,7 @@ export function purgeErrorMessage(error: unknown): string
 		{
 			err = JSON.stringify(err);
 		}
-		catch(e)
+		catch
 		{
 			err = 'An unknown error occurred';
 		}
@@ -3405,7 +3402,7 @@ export function compareTimestampStrings(a: string | null, b: string | null): num
 		const tb = base64ToHex(STRING(b).replaceAll('-', '+').replaceAll('_', '/'));
 		return compare(ta, tb);
 	}
-	catch(e)
+	catch
 	{
 		return 0;
 	}
@@ -3957,7 +3954,7 @@ export function localStorageGet(key: string): string | null
 	{
 		return globalThis.localStorage?.getItem(key) ?? null;
 	}
-	catch(e)
+	catch
 	{
 		return null;
 	}
@@ -3972,7 +3969,7 @@ export function localStorageSet(key: string, value: string): void
 	{
 		globalThis.localStorage?.setItem(key, value);
 	}
-	catch(e)
+	catch
 	{
 		// Ignore error
 	}
@@ -3987,7 +3984,7 @@ export function localStorageRemove(key: string): void
 	{
 		globalThis.localStorage?.removeItem(key);
 	}
-	catch(e)
+	catch
 	{
 		// Ignore error
 	}

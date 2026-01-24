@@ -16,8 +16,8 @@
 	],
 	"scripts": {
 		"build": "tsc",
-		"lint": "eslint . --ext .ts,.tsx,.json,.jsonc",
-		"format": "eslint . --ext .ts,.tsx,.json,.jsonc --fix",
+		"lint": "eslint .",
+		"format": "eslint . --fix",
 		"test": "npm run type-check && npm run lint && vitest run",
 		"type-check": "tsc --noEmit",
 		"test:watch": "vitest",
@@ -26,12 +26,13 @@
 		"prepublishOnly": "npm run clean && npm test && npm run build"
 	},
 	"devDependencies": {
-		"@stylistic/eslint-plugin": "^2.1.0",
-		"@typescript-eslint/eslint-plugin": "^7.0.0",
-		"@typescript-eslint/parser": "^7.0.0",
-		"eslint": "^8.56.0",
-		"typescript": "^5.0.0",
-		"vitest": "^2.0.0"
+		"@stylistic/eslint-plugin": "^5.7.1",
+		"eslint": "^9.39.2",
+		"eslint-plugin-jsonc": "^2.21.0",
+		"jsonc-eslint-parser": "^2.4.2",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.53.1",
+		"vitest": "^4.0.18"
 	},
 	"keywords": ["lowentry", "utils", "utilities", "typescript"],
 	"author": "Low Entry",
