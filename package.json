@@ -1,6 +1,6 @@
 {
 	"name": "@lowentry/utils",
-	"version": "2.0.1",
+	"version": "2.0.2",
 	"description": "Provides utilities for general JavaScript development.",
 	"type": "module",
 	"main": "./dist/index.js",
