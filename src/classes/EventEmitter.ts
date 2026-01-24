@@ -3,10 +3,8 @@
  */
 export class EventEmitter
 {
-	/** @type {Map<string, Set<Function>>} */
-	#events;
-	
-	
+	#events: Map<string, Set<(...args: unknown[]) => unknown>>;
+
 	/**
 	 * Creates a new EventEmitter instance.
 	 */
@@ -14,8 +12,7 @@ export class EventEmitter
 	{
 		this.#events = new Map();
 	}
-	
-	
+
 	/**
 	 * Registers a listener for a specific event.
 	 *
@@ -23,20 +20,19 @@ export class EventEmitter
 	 * @param {Function} listener - The function to call when the event is emitted.
 	 * @returns {{remove:(()=>void)}}
 	 */
-	on(event, listener)
+	on(event: string, listener: (...args: unknown[]) => unknown): {remove: () => void}
 	{
 		if(!this.#events.has(event))
 		{
 			this.#events.set(event, new Set());
 		}
-		this.#events.get(event)?.add(listener);
-		
+		this.#events.get(event)!.add(listener);
+
 		return {
-			remove:
-				() => this.off(event, listener),
+			remove: (): void => this.off(event, listener),
 		};
 	}
-	
+
 	/**
 	 * Registers a listener for a specific event, this listener will be called only once.
 	 *
@@ -44,29 +40,28 @@ export class EventEmitter
 	 * @param {Function} listener - The function to call when the event is emitted.
 	 * @returns {{remove:()=>void}}
 	 */
-	once(event, listener)
+	once(event: string, listener: (...args: unknown[]) => unknown): {remove: () => void}
 	{
-		const wrapper = (/** @type {*[]} */ ...args) =>
+		const wrapper = (...args: unknown[]): void =>
 		{
 			this.off(event, wrapper);
 			listener(...args);
 		};
-		
+
 		this.on(event, wrapper);
-		
+
 		return {
-			remove:
-				() => this.off(event, wrapper),
+			remove: (): void => this.off(event, wrapper),
 		};
 	}
-	
+
 	/**
 	 * Removes a listener for a specific event.
 	 *
 	 * @param {string} event - The name of the event to stop listening for.
 	 * @param {Function} listener - The function to remove from the event listeners.
 	 */
-	off(event, listener)
+	off(event: string, listener: (...args: unknown[]) => unknown): void
 	{
 		const listeners = this.#events.get(event);
 		if(listeners)
@@ -78,19 +73,19 @@ export class EventEmitter
 			}
 		}
 	}
-	
+
 	/**
 	 * Emits an event, calling all registered listeners with the provided arguments.
 	 *
 	 * @param {string} event - The name of the event to emit.
 	 * @param {...*} args - The arguments to pass to the listeners.
 	 */
-	emit(event, ...args)
+	emit(event: string, ...args: unknown[]): void
 	{
 		const listeners = this.#events.get(event);
 		if(listeners)
 		{
-			const snapshot = [...listeners];
+			const snapshot = Array.from(listeners);
 			for(const listener of snapshot)
 			{
 				try
@@ -104,15 +99,15 @@ export class EventEmitter
 			}
 		}
 	}
-	
+
 	/**
 	 * Clears all listeners for a specific event or all events if no event is specified.
 	 *
 	 * @param {string} [event] - The name of the event to clear listeners for. If not provided, all events will be cleared.
 	 */
-	clear(event)
+	clear(event?: string): void
 	{
-		if(event !== undefined)
+		if(typeof event !== 'undefined')
 		{
 			this.#events.delete(event);
 		}

@@ -1,55 +1,49 @@
 {
-  "name": "@lowentry/utils",
-  "version": "1.25.3",
-  "private": false,
-  "type": "module",
-  "main": "./index.js",
-  "description": "Provides utilities for general JavaScript development.",
-  "author": "Low Entry",
-  "license": "MIT",
-  "keywords": [
-    "plugin",
-    "utility",
-    "utilities"
-  ],
-  "homepage": "https://github.com/LowEntry/lowentry-js-utils",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/LowEntry/lowentry-js-utils.git"
-  },
-  "scripts": {
-    "build": "npm exec -- rollup -c",
-    "prepublishOnly": "rm -r build && rm -r tests && rm -r src && mv dist/* ./ && rm -r dist",
-    "test": "npx tsc && vitest run"
-  },
-  "dependencies": {
-    "@babel/runtime": "*",
-    "clone-deep": "^4"
-  },
-  "peerDependencies": {
-    "@babel/runtime": "*",
-    "clone-deep": "^4"
-  },
-  "devDependencies": {
-    "@babel/core": "^7.24.7",
-    "@babel/plugin-transform-runtime": "^7.24.7",
-    "@babel/preset-env": "^7.24.7",
-    "@babel/preset-react": "^7.24.7",
-    "@microsoft/api-extractor": "^7.52.8",
-    "@rollup/plugin-babel": "^6.0.4",
-    "@rollup/plugin-commonjs": "^26.0.1",
-    "@rollup/plugin-node-resolve": "^15.2.3",
-    "@rollup/plugin-url": "^8.0.2",
-    "autoprefixer": "^10.4.19",
-    "cssnano": "^7.0.2",
-    "fs-extra": "^11.2.0",
-    "less": "^4.2.0",
-    "rollup": "^2.79.1",
-    "rollup-plugin-execute": "^1.1.1",
-    "rollup-plugin-peer-deps-external": "^2.2.4",
-    "rollup-plugin-postcss": "^4.0.2",
-    "sass": "^1.77.5",
-    "typescript": "^5.8.3",
-    "vitest": "^3.2.4"
-  }
+	"name": "@lowentry/utils",
+	"version": "2.0.0",
+	"description": "Provides utilities for general JavaScript development.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"import": "./dist/index.js",
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc",
+		"lint": "eslint . --ext .ts,.tsx,.json,.jsonc",
+		"format": "eslint . --ext .ts,.tsx,.json,.jsonc --fix",
+		"test": "npm run type-check && npm run lint && vitest run",
+		"type-check": "tsc --noEmit",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage",
+		"clean": "rm -rf dist coverage",
+		"prepublishOnly": "npm run clean && npm test && npm run build"
+	},
+	"devDependencies": {
+		"@stylistic/eslint-plugin": "^2.1.0",
+		"@typescript-eslint/eslint-plugin": "^7.0.0",
+		"@typescript-eslint/parser": "^7.0.0",
+		"eslint": "^8.56.0",
+		"typescript": "^5.0.0",
+		"vitest": "^2.0.0"
+	},
+	"keywords": ["lowentry", "utils", "utilities", "typescript"],
+	"author": "Low Entry",
+	"license": "MIT",
+	"homepage": "https://github.com/LowEntry/lowentry-js-utils",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/LowEntry/lowentry-js-utils.git"
+	},
+	"bugs": {
+		"url": "https://github.com/LowEntry/lowentry-js-utils/issues"
+	}
 }
+
+

@@ -1,54 +1,40 @@
-class LinkedListNode
+class LinkedListNode<T>
 {
-	/** @type {*} */
-	value;
-	
-	/** @type {LinkedListNode|null} */
-	next = null;
-	
-	/** @type {LinkedListNode|null} */
-	previous = null;
-	
-	/**
-	 * @param {*} value
-	 */
-	constructor(value)
+	value: T;
+	next: LinkedListNode<T> | null = null;
+	previous: LinkedListNode<T> | null = null;
+
+	constructor(value: T)
 	{
 		this.value = value;
 	}
 }
 
-export class LinkedList
+export class LinkedList<T>
 {
-	/** @type {LinkedListNode|null} */
-	#head = null;
-	
-	/** @type {LinkedListNode|null} */
-	#tail = null;
-	
-	/** @type {number} */
+	#head: LinkedListNode<T> | null = null;
+	#tail: LinkedListNode<T> | null = null;
 	#size = 0;
-	
-	constructor()
-	{
-	}
-	
+
+	constructor() 
+	{}
+
 	/**
 	 * Returns the number of elements in the list.
 	 *
 	 * @returns {number}
 	 */
-	get size()
+	get size(): number
 	{
 		return this.#size;
 	}
-	
+
 	/**
 	 * Adds a new value to the beginning of the list.
 	 *
 	 * @param {*} value
 	 */
-	unshift(value)
+	unshift(value: T): void
 	{
 		const newNode = new LinkedListNode(value);
 		if(this.#head === null)
@@ -64,13 +50,13 @@ export class LinkedList
 		}
 		this.#size++;
 	}
-	
+
 	/**
 	 * Adds a new value to the end of the list.
 	 *
 	 * @param {*} value
 	 */
-	push(value)
+	push(value: T): void
 	{
 		const newNode = new LinkedListNode(value);
 		if(this.#tail === null)
@@ -86,22 +72,22 @@ export class LinkedList
 		}
 		this.#size++;
 	}
-	
+
 	/**
 	 * Removes the first value from the list and returns it.
 	 *
 	 * @returns {*|undefined}
 	 */
-	shift()
+	shift(): T | undefined
 	{
 		if(this.#head === null)
 		{
 			return undefined;
 		}
-		
+
 		const value = this.#head.value;
 		this.#head = this.#head.next;
-		
+
 		if(this.#head !== null)
 		{
 			this.#head.previous = null;
@@ -110,26 +96,26 @@ export class LinkedList
 		{
 			this.#tail = null;
 		}
-		
+
 		this.#size--;
 		return value;
 	}
-	
+
 	/**
 	 * Removes the last value from the list and returns it.
 	 *
 	 * @returns {*|undefined}
 	 */
-	pop()
+	pop(): T | undefined
 	{
 		if(this.#tail === null)
 		{
 			return undefined;
 		}
-		
+
 		const value = this.#tail.value;
 		this.#tail = this.#tail.previous;
-		
+
 		if(this.#tail !== null)
 		{
 			this.#tail.next = null;
@@ -138,7 +124,7 @@ export class LinkedList
 		{
 			this.#head = null;
 		}
-		
+
 		this.#size--;
 		return value;
 	}
