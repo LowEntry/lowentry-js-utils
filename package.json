@@ -1,6 +1,6 @@
 {
 	"name": "@lowentry/utils",
-	"version": "2.0.4",
+	"version": "2.0.5",
 	"description": "Provides utilities for general JavaScript development.",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -15,7 +15,7 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json",
+		"build": "tsup",
 		"lint": "eslint .",
 		"format": "eslint . --fix",
 		"test": "npm run type-check && npm run lint && vitest run",
@@ -31,6 +31,7 @@
 		"eslint-plugin-jsonc": "^2.21.0",
 		"jsdom": "^27.4.0",
 		"jsonc-eslint-parser": "^2.4.2",
+		"tsup": "^8.5.1",
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.53.1",
 		"vitest": "^4.0.18"

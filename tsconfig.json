@@ -9,7 +9,7 @@
 		"esModuleInterop": true,
 
 		/* Bundler mode */
-		"moduleResolution": "node",
+		"moduleResolution": "Bundler",
 		"resolveJsonModule": true,
 		"isolatedModules": true,
 
@@ -22,8 +22,9 @@
 		"declaration": true,
 		"declarationMap": true,
 		"sourceMap": true,
-		"outDir": "dist"
+		"outDir": "dist",
+		"noEmit": true
 	},
-	"include": ["src", "tests", "vitest.config.ts"],
+	"include": ["src", "tests", "vitest.config.ts", "tsup.config.ts"],
 	"exclude": ["node_modules", "dist"]
 }
