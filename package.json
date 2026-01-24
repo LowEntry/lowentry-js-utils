@@ -29,12 +29,18 @@
 		"@stylistic/eslint-plugin": "^5.7.1",
 		"eslint": "^9.39.2",
 		"eslint-plugin-jsonc": "^2.21.0",
+		"jsdom": "^27.4.0",
 		"jsonc-eslint-parser": "^2.4.2",
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.53.1",
 		"vitest": "^4.0.18"
 	},
-	"keywords": ["lowentry", "utils", "utilities", "typescript"],
+	"keywords": [
+		"lowentry",
+		"utils",
+		"utilities",
+		"typescript"
+	],
 	"author": "Low Entry",
 	"license": "MIT",
 	"homepage": "https://github.com/LowEntry/lowentry-js-utils",
@@ -46,5 +52,3 @@
 		"url": "https://github.com/LowEntry/lowentry-js-utils/issues"
 	}
 }
-
-
