@@ -15,7 +15,7 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "tsc",
+		"build": "tsc -p tsconfig.build.json",
 		"lint": "eslint .",
 		"format": "eslint . --fix",
 		"test": "npm run type-check && npm run lint && vitest run",
