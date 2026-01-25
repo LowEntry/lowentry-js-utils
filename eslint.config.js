@@ -11,16 +11,20 @@ export default tseslint.config(
 			'dist/',
 			'node_modules/',
 			'coverage/',
-			'src-old/',
 			'*.tgz',
 			'vitest.config.ts',
-			'vitest.legacy.config.ts',
 		],
 	},
 
 	// Base recommended configs
 	eslint.configs.recommended,
 	...tseslint.configs.recommended,
+
+	{
+		linterOptions: {
+			reportUnusedDisableDirectives: 'error',
+		},
+	},
 
 	// TypeScript files configuration
 	{
@@ -43,7 +47,7 @@ export default tseslint.config(
 			'@typescript-eslint/no-unused-vars': ['error', {argsIgnorePattern: '^_', varsIgnorePattern: '^_'}],
 			'@typescript-eslint/explicit-function-return-type': 'error',
 			'@typescript-eslint/no-explicit-any': 'error',
-			'@typescript-eslint/consistent-type-assertions': ['error', {assertionStyle: 'never'}],
+			'@typescript-eslint/consistent-type-assertions': ['error', {assertionStyle: 'as'}],
 			'@typescript-eslint/ban-ts-comment': ['error', {'ts-ignore': 'allow-with-description'}],
 			'no-console': ['error', {allow: ['warn', 'error']}],
 			'@stylistic/indent': ['error', 'tab'],

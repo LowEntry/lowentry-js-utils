@@ -9,4 +9,7 @@ export default defineConfig({
 	minify: false,
 	target: 'esnext',
 	outDir: 'dist',
+	external: [
+		'@lowentry/utils',
+	],
 });
