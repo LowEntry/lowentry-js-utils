@@ -3,6 +3,22 @@
 	"version": "2.0.7",
 	"description": "Provides utilities for general JavaScript development.",
 	"type": "module",
+	"author": "Low Entry",
+	"license": "MIT",
+	"homepage": "https://github.com/LowEntry/lowentry-js-utils",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/LowEntry/lowentry-js-utils.git"
+	},
+	"bugs": {
+		"url": "https://github.com/LowEntry/lowentry-js-utils/issues"
+	},
+	"keywords": [
+		"lowentry",
+		"utils",
+		"utilities",
+		"typescript"
+	],
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"exports": {
@@ -35,21 +51,5 @@
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.53.1",
 		"vitest": "^4.0.18"
-	},
-	"keywords": [
-		"lowentry",
-		"utils",
-		"utilities",
-		"typescript"
-	],
-	"author": "Low Entry",
-	"license": "MIT",
-	"homepage": "https://github.com/LowEntry/lowentry-js-utils",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/LowEntry/lowentry-js-utils.git"
-	},
-	"bugs": {
-		"url": "https://github.com/LowEntry/lowentry-js-utils/issues"
 	}
 }
