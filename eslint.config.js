@@ -47,6 +47,7 @@ export default tseslint.config(
 			'@typescript-eslint/no-unused-vars': ['error', {argsIgnorePattern: '^_', varsIgnorePattern: '^_'}],
 			'@typescript-eslint/explicit-function-return-type': 'error',
 			'@typescript-eslint/no-explicit-any': 'error',
+			'@typescript-eslint/no-unsafe-type-assertion': 'error',
 			'@typescript-eslint/consistent-type-assertions': ['error', {assertionStyle: 'as'}],
 			'@typescript-eslint/ban-ts-comment': ['error', {'ts-ignore': 'allow-with-description'}],
 			'no-console': ['error', {allow: ['warn', 'error']}],
@@ -145,6 +146,7 @@ export default tseslint.config(
 		rules: {
 			'@typescript-eslint/no-explicit-any': 'off',
 			'@typescript-eslint/no-unused-vars': 'off',
+			'@typescript-eslint/no-unsafe-type-assertion': 'off',
 			'@typescript-eslint/consistent-type-assertions': 'off',
 			'@typescript-eslint/explicit-function-return-type': 'off',
 			'@typescript-eslint/naming-convention': 'off',

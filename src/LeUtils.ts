@@ -25,7 +25,7 @@ function safeGetProperty(obj: unknown, prop: string): unknown
 	if(desc === undefined)
 	{
 		// Property might be on prototype - use direct access
-		// eslint-disable-next-line @typescript-eslint/consistent-type-assertions, @typescript-eslint/no-explicit-any
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-type-assertion
 		return (obj as any)[prop];
 	}
 	return desc.value;
@@ -153,7 +153,7 @@ function isIterable(val: unknown): val is Iterable<unknown>
 	if(desc === undefined)
 	{
 		// Property might be on prototype - use direct access
-		// eslint-disable-next-line @typescript-eslint/consistent-type-assertions, @typescript-eslint/no-explicit-any
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-type-assertion
 		return typeof (val as any)[Symbol.iterator] === 'function';
 	}
 	return typeof desc.value === 'function';
@@ -551,9 +551,9 @@ export function equals(a: unknown, b: unknown): boolean
 					{
 						return false;
 					}
-					// eslint-disable-next-line @typescript-eslint/consistent-type-assertions, @typescript-eslint/no-explicit-any -- TypedArray index access
+					// eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-type-assertion -- TypedArray index access
 					const a = valA as any;
-					// eslint-disable-next-line @typescript-eslint/consistent-type-assertions, @typescript-eslint/no-explicit-any -- TypedArray index access
+					// eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-type-assertion -- TypedArray index access
 					const b = valB as any;
 					for(let i = lengthA; i-- !== 0;)
 					{
@@ -807,7 +807,7 @@ export function clone<T>(value: T): T
 	// We use a type predicate approach: if value is T, then cloned should also be T
 	// This is safe because clone preserves structure
 	// The only way to satisfy TypeScript here is through a type assertion, but we've validated the clone succeeded
-	// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+	// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- clone preserves type structure
 	return cloned as T;
 }
 
@@ -1204,7 +1204,7 @@ export function mapToArray<T = unknown>(elements: unknown, callback?: (value: un
 	{
 		if(!callback)
 		{
-			// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+			// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- caller specifies T, value comes from collection
 			result.push(value as T);
 		}
 		else
@@ -2688,7 +2688,7 @@ export function fetch(url: string, options?: unknown): {
 			// Type guard: promise.then() returns a Promise, which we know is Promise<Response> in this context
 			// We've already verified promise is a Promise, so the result of .then() is also a Promise
 			// The generic Promise chain maintains the Response type in this context
-			// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+			// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- fetch always returns Promise<Response>
 			const thenResult = promise.then(...args) as Promise<Response>;
 			promise = thenResult;
 		}
@@ -2702,7 +2702,7 @@ export function fetch(url: string, options?: unknown): {
 			// Type guard: promise.catch() returns a Promise, which we know is Promise<Response> in this context
 			// We've already verified promise is a Promise, so the result of .catch() is also a Promise
 			// The generic Promise chain maintains the Response type in this context
-			// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+			// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- fetch always returns Promise<Response>
 			const catchResult = promise.catch(...args) as Promise<Response>;
 			promise = catchResult;
 		}
@@ -2716,7 +2716,6 @@ export function fetch(url: string, options?: unknown): {
 			// Type guard: promise.finally() returns a Promise, which we know is Promise<Response> in this context
 			// We've already verified promise is a Promise, so the result of .finally() is also a Promise
 			// The generic Promise chain maintains the Response type in this context
-			// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
 			const finallyResult = promise.finally(...args) as Promise<Response>;
 			promise = finallyResult;
 		}
@@ -2773,7 +2772,7 @@ export const cachedFetch: (url: string, options?: unknown, responseFunction?: (r
 		// Type guard: fetch returns Promise<Response>
 		// Type guard: verify options is RequestInit-like for fetch
 		// RequestInit is compatible with Record<string, unknown>, so we can use it directly
-		// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+		// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- isRecordLike validates structure, RequestInit is compatible
 		const fetchOptions: RequestInit | undefined = isRecordLike(options) ? (options as unknown as RequestInit) : undefined;
 		const fetchPromise: Promise<Response> = globalThis.fetch(url, fetchOptions);
 		const promise = fetchPromise
@@ -3528,7 +3527,7 @@ export const getUserLocaleDateFormat: () => string = (() =>
 						// Type guard: DateTimeFormat constructor accepts locale and returns object with format method
 						// We've already verified it's a function, now construct it
 						// Use Function.prototype.apply to avoid type assertion
-						// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+						// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- DateTimeFormat returns object with format method
 						const dtfInstance = Function.prototype.apply.call(DateTimeFormat, null, [getUserLocale()]) as {format?: (date?: Date) => string};
 						if('format' in dtfInstance && typeof dtfInstance.format === 'function')
 						{
