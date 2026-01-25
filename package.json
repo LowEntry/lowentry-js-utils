@@ -1,6 +1,6 @@
 {
 	"name": "@lowentry/utils",
-	"version": "2.0.8",
+	"version": "2.0.9",
 	"description": "Provides utilities for general JavaScript development.",
 	"type": "module",
 	"author": "Low Entry",
