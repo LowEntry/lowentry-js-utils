@@ -9,7 +9,7 @@ export default defineConfig({
 			provider: 'v8',
 			reporter: ['text', 'json', 'html'],
 			include: ['src/**/*.ts'],
-			exclude: ['src/**/*.d.ts', 'src/types.d.ts'],
+			exclude: ['src/**/*.d.ts'],
 			thresholds: {
 				lines: 100,
 				functions: 100,
