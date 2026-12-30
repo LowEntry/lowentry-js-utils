@@ -3,6 +3,7 @@
 	"version": "2.0.9",
 	"description": "Provides utilities for general JavaScript development.",
 	"type": "module",
+	"packageManager": "pnpm@12.31.0",
 	"author": "Low Entry",
 	"license": "MIT",
 	"homepage": "https://github.com/LowEntry/lowentry-js-utils",
@@ -34,22 +35,23 @@
 		"build": "tsup",
 		"lint": "eslint .",
 		"format": "eslint . --fix",
-		"test": "npm run type-check && npm run lint && vitest run",
+		"test": "pnpm run type-check && pnpm run lint && vitest run",
 		"type-check": "tsc --noEmit",
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
 		"clean": "rm -rf dist coverage",
-		"prepublishOnly": "npm run clean && npm test && npm run build"
+		"prepublishOnly": "pnpm run clean && pnpm test && pnpm run build"
 	},
 	"devDependencies": {
-		"@stylistic/eslint-plugin": "^5.7.1",
-		"eslint": "^9.39.2",
-		"eslint-plugin-jsonc": "^2.21.0",
+		"@eslint/js": "^9.39.5",
+		"@stylistic/eslint-plugin": "^5.10.0",
+		"eslint": "^9.39.5",
+		"eslint-plugin-jsonc": "^2.21.1",
 		"jsdom": "^27.4.0",
 		"jsonc-eslint-parser": "^2.4.2",
 		"tsup": "^8.5.1",
 		"typescript": "^5.9.3",
-		"typescript-eslint": "^8.53.1",
-		"vitest": "^4.0.18"
+		"typescript-eslint": "^8.77.0",
+		"vitest": "^4.1.12"
 	}
 }

@@ -1,0 +1,5 @@
+# Only these packages may run an install script.
+allowBuilds:
+  esbuild: true
+# Take a new version only after a week, so a hijacked release is noticed first.
+minimumReleaseAge: 10080
