@@ -1,6 +1,6 @@
 {
 	"name": "@lowentry/utils",
-	"version": "2.0.9",
+	"version": "2.0.10",
 	"description": "Provides utilities for general JavaScript development.",
 	"type": "module",
 	"packageManager": "pnpm@12.31.0",
